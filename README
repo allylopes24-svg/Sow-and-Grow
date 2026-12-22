@@ -1,0 +1,9 @@
+# Sow and Grow 
+
+- Sow and Grow is a browser-based productivity game developed using HTML, CSS and JavaScript.
+- It encourages productive study sessions through interactive gardening activities.
+- Players grow plants while the study timer is active.
+- Harvested crops are collected and stored in a virtual pantry.
+- Players can use collected ingredients to prepare dishes and earn seeds.
+- Game progress and inventory are saved using localStorage.
+- The project combines productivity, gardening and cooking in a simple interactive experience.
