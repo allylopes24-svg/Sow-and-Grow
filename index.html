@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sow and Grow</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- 1. SIMPLE HOME SCREEN -->
+  <section class="home-screen" id="screen-home" aria-label="Sow and Grow Home">
+    <div class="home-content">
+      <h1 class="home-title">Sow and Grow</h1>
+      <button class="btn-sow" id="btn-sow" type="button">Sow</button>
+      <button class="home-continue-link" id="btn-home-continue" type="button" hidden>
+        Open Garden →
+      </button>
+    </div>
+  </section>
+
+  <!-- 2. SEED SELECTION SCREEN -->
+  <section class="seed-screen" id="screen-seeds" aria-labelledby="heading-seeds" hidden>
+    <div class="seed-screen-inner card">
+      <div class="seed-screen-header">
+        <div>
+          <h1 id="heading-seeds">Choose Your Seeds</h1>
+          <p class="muted" id="seed-screen-subtitle">
+            Click the seeds you want to plant, then click Done to start growing and begin your focus timer.
+          </p>
+        </div>
+        <span class="pill" id="seed-selection-pill">Selected: 0 / 6 plots</span>
+      </div>
+
+      <div class="seed-list" id="seed-page-list"></div>
+
+      <div class="seed-screen-footer">
+        <button class="btn btn-outline" id="btn-seeds-back" type="button">Back</button>
+        <button class="btn btn-primary btn-done" id="btn-seeds-done" type="button" disabled>Done</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. MAIN GAME APP -->
+  <div class="app-shell" id="screen-game" hidden>
+    <header class="app-header">
+      <div class="brand">
+        <button class="brand-home-btn" id="btn-go-home" type="button" title="Back to Home">
+          <span class="brand-icon" aria-hidden="true">🌱</span>
+        </button>
+        <div>
+          <h1>Sow and Grow</h1>
+          <p class="tagline">Study → Grow → Harvest → Store → Cook → Collect Seeds</p>
+        </div>
+      </div>
+
+      <nav class="nav-tabs" aria-label="Main navigation">
+        <button class="nav-tab active" data-tab="garden" type="button">
+          Garden <span class="badge badge-ready" id="badge-garden-ready" hidden>0</span>
+        </button>
+        <button class="nav-tab" data-tab="timer" type="button">
+          Timer
+        </button>
+        <button class="nav-tab" data-tab="basket" type="button">
+          Basket <span class="badge" id="badge-basket" hidden>0</span>
+        </button>
+        <button class="nav-tab" data-tab="pantry" type="button">
+          Pantry <span class="badge" id="badge-pantry" hidden>0</span>
+        </button>
+        <button class="nav-tab" data-tab="kitchen" type="button">
+          Kitchen
+        </button>
+      </nav>
+    </header>
+
+    <!-- Focus message shown while seeds are actively growing -->
+    <div class="banner banner-focus" id="focus-banner" role="status" hidden>
+      <span id="focus-banner-text">Your seeds are growing !... its time to Focus </span>
+    </div>
+
+    <!-- Shown when a study session finishes -->
+    <div class="banner" id="timer-banner" role="alert" hidden>
+      <span id="timer-banner-text">Study session complete! Great work.</span>
+      <button class="btn btn-small" id="btn-dismiss-banner" type="button">Dismiss</button>
+    </div>
+
+    <main class="app-main">
+      <!-- 1. GARDEN (Homepage: Timer + Garden together) -->
+      <section class="tab-panel active" id="tab-garden" aria-labelledby="heading-garden">
+        <div id="garden-timer-slot"></div>
+
+        <div class="card section-card">
+          <div class="section-header">
+            <div>
+              <h2 id="heading-garden">Garden</h2>
+              <p class="muted" id="garden-status-text">
+                Select a seed below and plant it in an empty plot. Plants grow only while the study timer runs.
+              </p>
+            </div>
+            <div class="garden-actions">
+              <button class="btn btn-primary btn-small" id="btn-open-seed-page" type="button">
+                + Sow Seeds
+              </button>
+              <button class="btn btn-secondary btn-small" id="btn-harvest-all" type="button" hidden>
+                Harvest All Ready
+              </button>
+            </div>
+          </div>
+
+          <div class="seed-picker-wrapper">
+            <span class="label">Select seed to plant:</span>
+            <div class="seed-picker" id="seed-picker" role="radiogroup" aria-label="Seed selector"></div>
+          </div>
+
+          <div class="garden-grid" id="garden-grid"></div>
+        </div>
+      </section>
+
+      <!-- 2. TIMER (Dedicated view for study timer + active growth list) -->
+      <section class="tab-panel" id="tab-timer" aria-labelledby="heading-timer">
+        <div id="timer-tab-slot"></div>
+
+        <div class="card section-card">
+          <div class="section-header">
+            <div>
+              <h2>Active Crops</h2>
+              <p class="muted">Plants currently growing in your garden during this study session.</p>
+            </div>
+            <span class="pill" id="timer-sessions-pill">Completed sessions: 0</span>
+          </div>
+          <div id="timer-crops-summary" class="summary-list"></div>
+        </div>
+      </section>
+
+      <!-- 3. BASKET -->
+      <section class="tab-panel" id="tab-basket" aria-labelledby="heading-basket">
+        <div class="card section-card">
+          <div class="section-header">
+            <div>
+              <h2 id="heading-basket">Harvest Basket</h2>
+              <p class="muted" id="basket-summary">Recently harvested ingredients waiting to be moved to your pantry.</p>
+            </div>
+            <button class="btn btn-primary" id="btn-store-all" type="button" disabled>
+              Store All in Pantry
+            </button>
+          </div>
+          <div id="basket-list" class="item-grid"></div>
+        </div>
+      </section>
+
+      <!-- 4. PANTRY -->
+      <section class="tab-panel" id="tab-pantry" aria-labelledby="heading-pantry">
+        <div class="card section-card">
+          <div class="section-header">
+            <div>
+              <h2 id="heading-pantry">Pantry</h2>
+              <p class="muted" id="pantry-summary">Stored ingredients accumulate here and are used for cooking in the kitchen.</p>
+            </div>
+          </div>
+          <div id="pantry-list" class="item-grid"></div>
+        </div>
+      </section>
+
+      <!-- 5. KITCHEN -->
+      <section class="tab-panel" id="tab-kitchen" aria-labelledby="heading-kitchen">
+        <div class="card section-card">
+          <div class="section-header">
+            <div>
+              <h2 id="heading-kitchen">Kitchen</h2>
+              <p class="muted">Cook dishes using ingredients from your pantry to earn new seeds.</p>
+            </div>
+          </div>
+          <div id="recipe-list" class="recipe-grid"></div>
+        </div>
+
+        <div class="kitchen-subgrid">
+          <div class="card section-card">
+            <div class="section-header">
+              <div>
+                <h3>Cookbook</h3>
+                <p class="muted">Dishes you have prepared so far.</p>
+              </div>
+              <span class="pill" id="cookbook-count-pill">0 / 5 discovered</span>
+            </div>
+            <div id="cookbook-list" class="item-grid compact-grid"></div>
+          </div>
+
+          <div class="card section-card">
+            <div class="section-header">
+              <div>
+                <h3>Seed Inventory</h3>
+                <p class="muted">Collected seeds ready to plant in the garden.</p>
+              </div>
+            </div>
+            <div id="seed-inventory-list" class="item-grid compact-grid"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Single shared timer card moved between Garden and Timer tabs so state & IDs never duplicate -->
+    <div id="timer-card-holder" hidden>
+      <div class="card timer-card" id="timer-card">
+        <div class="timer-top">
+          <div>
+            <h2 id="heading-timer">Study Timer</h2>
+            <p class="muted" id="timer-state-label">Ready to start</p>
+          </div>
+          <div class="timer-display-wrap">
+            <div class="timer-display" id="timer-display">25:00</div>
+          </div>
+        </div>
+
+        <div class="progress-track timer-progress-track" aria-label="Study session progress">
+          <div class="progress-fill" id="timer-progress-fill" style="width: 0%;"></div>
+        </div>
+
+        <div class="timer-controls">
+          <button class="btn btn-primary" id="btn-timer-start" type="button">Start</button>
+          <button class="btn btn-secondary" id="btn-timer-pause" type="button" disabled>Pause</button>
+          <button class="btn btn-outline" id="btn-timer-reset" type="button">Reset</button>
+
+          <div class="timer-duration-control">
+            <label for="timer-minutes-input">Minutes:</label>
+            <input
+              id="timer-minutes-input"
+              type="number"
+              min="1"
+              max="180"
+              step="1"
+              value="25"
+            />
+            <button class="btn btn-small btn-outline" id="btn-apply-duration" type="button">Set</button>
+          </div>
+        </div>
+
+        <div class="timer-presets" aria-label="Quick duration presets">
+          <span class="muted small-text">Presets:</span>
+          <button class="chip" data-minutes="15" type="button">15m</button>
+          <button class="chip active" data-minutes="25" type="button">25m</button>
+          <button class="chip" data-minutes="45" type="button">45m</button>
+          <button class="chip" data-minutes="60" type="button">60m</button>
+        </div>
+      </div>
+    </div>
+
+    <footer class="app-footer">
+      <span>Progress is automatically saved in your browser.</span>
+      <button class="link-btn" id="btn-reset-game" type="button">Reset all progress</button>
+    </footer>
+  </div>
+
+  <!-- Focus Popup shown right after clicking Done -->
+  <div class="focus-popup-overlay" id="focus-popup" role="dialog" aria-modal="true" aria-labelledby="focus-popup-title" hidden>
+    <div class="focus-popup-card">
+      <div class="focus-popup-emoji" aria-hidden="true">🌱</div>
+      <h2 id="focus-popup-title">Your seeds are growing !... its time to Focus </h2>
+      <p class="muted">Your study timer has started. Stay focused while your garden grows.</p>
+      <button class="btn btn-primary" id="btn-close-focus-popup" type="button">Let's Focus</button>
+    </div>
+  </div>
+
+  <div class="toast-container" id="toast-container" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>

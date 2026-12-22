@@ -1,0 +1,1113 @@
+/* =========================================================
+   Sow and Grow — Minimal Responsive Styles
+   ========================================================= */
+
+@font-face {
+  font-family: "Garden Flower";
+  src: url("assets/fonts/GardenFlower.ttf") format("truetype");
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Sugar Cookie";
+  src: url("assets/fonts/SugarCookie.ttf") format("truetype");
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --bg: #f6f7f2;
+  --surface: #ffffff;
+  --surface-muted: #eef2e6;
+  --border: #d7decb;
+  --text: #223022;
+  --text-muted: #5c6b5c;
+  --primary: #3f7d44;
+  --primary-hover: #326636;
+  --primary-soft: #e6f2e7;
+  --ready: #c27c19;
+  --ready-soft: #fdf2dd;
+  --danger: #b4423b;
+  --danger-soft: #fbeae9;
+  --radius: 10px;
+  --shadow: 0 1px 3px rgba(34, 48, 34, 0.08);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Sugar Cookie", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 1.08rem;
+  background-color: var(--bg);
+  color: var(--text);
+  line-height: 1.5;
+  letter-spacing: 0.04em;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* =========================================================
+   Home Screen (Full Background + Simple Sow Button)
+   ========================================================= */
+
+.home-screen {
+  min-height: 100vh;
+  width: 100%;
+  background-color: #6b4c35;
+  background-image: linear-gradient(rgba(22, 34, 20, 0.22), rgba(22, 34, 20, 0.35)),
+    url("assets/images/home-bg.jpg");
+  background-size: cover;
+  background-position: center top;
+  background-repeat: no-repeat;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+.home-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 20px;
+}
+
+.home-title {
+  font-family: "Garden Flower", system-ui, sans-serif;
+  font-size: clamp(2.8rem, 7vw, 4.8rem);
+  font-weight: normal;
+  color: #ffffff;
+  letter-spacing: 0.03em;
+  line-height: 1.1;
+  text-shadow: 0 4px 14px rgba(0, 0, 0, 0.55);
+}
+
+.btn-sow {
+  background: #3f9142;
+  color: #ffffff;
+  border: 3px solid #ffffff;
+  border-radius: 14px;
+  padding: 16px 52px;
+  font-size: 1.5rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.32);
+  transition: transform 0.12s ease, background-color 0.15s ease;
+}
+
+.btn-sow:hover {
+  background: #327a35;
+  transform: translateY(-2px);
+}
+
+.btn-sow:active {
+  transform: translateY(0);
+}
+
+.home-continue-link {
+  border: none;
+  background: rgba(255, 255, 255, 0.9);
+  color: var(--text);
+  padding: 8px 18px;
+  border-radius: 999px;
+  font-size: 1.05rem;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+.home-continue-link:hover {
+  background: #ffffff;
+}
+
+/* =========================================================
+   Seed Selection Screen
+   ========================================================= */
+
+.seed-screen {
+  min-height: 100vh;
+  width: 100%;
+  background-color: #6b4c35;
+  background-image: linear-gradient(rgba(22, 34, 20, 0.45), rgba(22, 34, 20, 0.55)),
+    url("assets/images/home-bg.jpg");
+  background-size: cover;
+  background-position: center top;
+  background-repeat: no-repeat;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 16px;
+}
+
+.seed-screen-inner {
+  width: 100%;
+  max-width: 680px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 24px;
+}
+
+.seed-screen-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.seed-screen-header h1 {
+  font-size: 1.55rem;
+}
+
+.seed-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.seed-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  border: 2px solid var(--border);
+  border-radius: var(--radius);
+  padding: 12px 14px;
+  background: #fafbf7;
+  cursor: pointer;
+  transition: border-color 0.15s, background-color 0.15s;
+}
+
+.seed-row:hover:not(.out-of-stock) {
+  background: var(--surface-muted);
+}
+
+.seed-row.is-selected {
+  border-color: var(--primary);
+  background: var(--primary-soft);
+}
+
+.seed-row.out-of-stock {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.seed-row-main {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.seed-row-emoji {
+  font-size: 1.9rem;
+  line-height: 1;
+}
+
+.seed-row-name {
+  font-weight: 700;
+  font-size: 1.15rem;
+}
+
+.seed-row-meta {
+  font-size: 0.96rem;
+  color: var(--text-muted);
+}
+
+.seed-row-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.seed-row-badge {
+  font-size: 0.94rem;
+  font-weight: 700;
+  color: var(--primary);
+  background: #ffffff;
+  border: 1px solid var(--primary);
+  padding: 2px 10px;
+  border-radius: 999px;
+}
+
+.seed-minus-btn {
+  width: 28px;
+  height: 28px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: #ffffff;
+  color: var(--text);
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+}
+
+.seed-minus-btn:hover {
+  background: var(--danger-soft);
+  border-color: var(--danger);
+  color: var(--danger);
+}
+
+.seed-screen-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 8px;
+  border-top: 1px solid var(--border);
+}
+
+.btn-done {
+  padding: 10px 28px;
+  font-size: 1.12rem;
+}
+
+.brand-home-btn {
+  border: none;
+  background: none;
+  padding: 0;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+}
+
+.garden-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* Focus Banner & Popup */
+.banner-focus {
+  background: var(--ready-soft);
+  border-color: var(--ready);
+  color: #5c3a06;
+  font-weight: 700;
+  justify-content: center;
+  text-align: center;
+}
+
+.focus-popup-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(20, 30, 20, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  z-index: 1200;
+}
+
+.focus-popup-card {
+  background: var(--surface);
+  border: 2px solid var(--primary);
+  border-radius: 14px;
+  padding: 28px 24px;
+  max-width: 420px;
+  width: 100%;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.25);
+}
+
+.focus-popup-emoji {
+  font-size: 2.8rem;
+  line-height: 1;
+}
+
+.focus-popup-card h2 {
+  font-size: 1.35rem;
+  color: var(--primary);
+}
+
+.app-shell {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 20px 16px 32px;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* Header & Navigation */
+.app-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 16px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--border);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.brand-icon {
+  font-size: 2rem;
+  line-height: 1;
+}
+
+.brand h1 {
+  font-family: "Garden Flower", system-ui, sans-serif;
+  font-size: 2.1rem;
+  font-weight: normal;
+  letter-spacing: 0.02em;
+  line-height: 1.15;
+}
+
+#heading-timer,
+#heading-garden {
+  font-family: "Garden Flower", system-ui, sans-serif;
+  font-size: 1.85rem;
+  font-weight: normal;
+  letter-spacing: 0.02em;
+  line-height: 1.15;
+}
+
+.tagline {
+  font-size: 0.94rem;
+  color: var(--text-muted);
+}
+
+.nav-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.nav-tab {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  padding: 8px 14px;
+  border-radius: 999px;
+  cursor: pointer;
+  font-size: 1.04rem;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: background-color 0.15s, border-color 0.15s;
+}
+
+.nav-tab:hover {
+  background: var(--surface-muted);
+}
+
+.nav-tab.active {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #fff;
+}
+
+.badge {
+  background: var(--text-muted);
+  color: #fff;
+  font-size: 0.82rem;
+  font-weight: 700;
+  padding: 1px 6px;
+  border-radius: 999px;
+  line-height: 1.4;
+}
+
+.nav-tab.active .badge {
+  background: #fff;
+  color: var(--primary);
+}
+
+.badge-ready {
+  background: var(--ready);
+}
+
+/* Main Content & Cards */
+.app-main {
+  flex: 1;
+}
+
+.tab-panel {
+  display: none;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.tab-panel.active {
+  display: flex;
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 18px;
+  box-shadow: var(--shadow);
+}
+
+.section-card {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.section-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.section-header h2 {
+  font-size: 1.42rem;
+}
+
+.section-header h3 {
+  font-size: 1.24rem;
+}
+
+.muted {
+  color: var(--text-muted);
+  font-size: 1.02rem;
+}
+
+.small-text {
+  font-size: 0.94rem;
+}
+
+.label {
+  font-size: 1.02rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.pill {
+  display: inline-block;
+  font-size: 0.92rem;
+  font-weight: 600;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--surface-muted);
+  color: var(--text);
+}
+
+/* Banner */
+.banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 16px;
+  border-radius: var(--radius);
+  background: var(--primary-soft);
+  border: 1px solid var(--primary);
+  color: var(--text);
+  font-weight: 500;
+}
+
+.banner[hidden] {
+  display: none;
+}
+
+/* Buttons */
+.btn {
+  border: 1px solid transparent;
+  border-radius: 8px;
+  padding: 8px 16px;
+  font-weight: 600;
+  font-size: 1.02rem;
+  cursor: pointer;
+  background: var(--surface-muted);
+  color: var(--text);
+  transition: background-color 0.15s, border-color 0.15s, opacity 0.15s;
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btn-small {
+  padding: 5px 10px;
+  font-size: 0.94rem;
+}
+
+.btn-primary {
+  background: var(--primary);
+  color: #fff;
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: var(--primary-hover);
+}
+
+.btn-secondary {
+  background: var(--surface-muted);
+  border-color: var(--border);
+  color: var(--text);
+}
+
+.btn-secondary:hover:not(:disabled) {
+  background: #e1e8d6;
+}
+
+.btn-outline {
+  background: transparent;
+  border-color: var(--border);
+  color: var(--text);
+}
+
+.btn-outline:hover:not(:disabled) {
+  background: var(--surface-muted);
+}
+
+.btn-ready {
+  background: var(--ready);
+  color: #fff;
+}
+
+.btn-ready:hover:not(:disabled) {
+  background: #a56812;
+}
+
+.link-btn {
+  border: none;
+  background: none;
+  color: var(--danger);
+  font-size: 0.95rem;
+  cursor: pointer;
+  text-decoration: underline;
+  padding: 0;
+}
+
+.chip {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 0.92rem;
+  cursor: pointer;
+}
+
+.chip:hover:not(:disabled) {
+  background: var(--surface-muted);
+}
+
+.chip.active {
+  background: var(--primary-soft);
+  border-color: var(--primary);
+  color: var(--primary);
+  font-weight: 600;
+}
+
+.chip:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Timer Card */
+.timer-card {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.timer-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.timer-display {
+  font-size: 2.8rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.06em;
+  line-height: 1;
+  color: var(--primary);
+}
+
+.timer-card.is-running .timer-display {
+  color: var(--primary);
+}
+
+.timer-card.is-paused .timer-display {
+  color: var(--ready);
+}
+
+.progress-track {
+  width: 100%;
+  height: 10px;
+  background: var(--surface-muted);
+  border-radius: 999px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+}
+
+.progress-fill {
+  height: 100%;
+  background: var(--primary);
+  transition: width 0.2s linear;
+}
+
+.progress-fill.is-ready {
+  background: var(--ready);
+}
+
+.timer-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.timer-duration-control {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 1rem;
+  color: var(--text-muted);
+}
+
+.timer-duration-control input {
+  width: 68px;
+  padding: 5px 8px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  color: var(--text);
+  background: var(--surface);
+}
+
+.timer-presets {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+/* Garden Seed Picker */
+.seed-picker-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.seed-picker {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.seed-option {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  border-radius: 8px;
+  padding: 8px 10px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  text-align: left;
+  color: var(--text);
+}
+
+.seed-option:hover {
+  background: var(--surface-muted);
+}
+
+.seed-option.selected {
+  border-color: var(--primary);
+  background: var(--primary-soft);
+}
+
+.seed-option.out-of-stock {
+  opacity: 0.55;
+}
+
+.seed-option-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-weight: 600;
+  font-size: 1.04rem;
+}
+
+.seed-option-meta {
+  font-size: 0.88rem;
+  color: var(--text-muted);
+}
+
+/* Garden Grid */
+.garden-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
+.plot-card {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px;
+  background: #fafbf7;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 8px;
+  min-height: 196px;
+  justify-content: space-between;
+}
+
+.plot-card.is-empty {
+  border-style: dashed;
+  background: var(--surface);
+}
+
+.plot-card.is-ready {
+  background: var(--ready-soft);
+  border-color: var(--ready);
+}
+
+.plot-emoji {
+  font-size: 2.3rem;
+  line-height: 1.1;
+}
+
+.plot-title {
+  font-weight: 700;
+  font-size: 1.12rem;
+}
+
+.plot-meta {
+  font-size: 0.92rem;
+  color: var(--text-muted);
+}
+
+.plot-status {
+  font-size: 0.88rem;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--surface-muted);
+  color: var(--text-muted);
+}
+
+.plot-status.growing {
+  background: var(--primary-soft);
+  color: var(--primary);
+}
+
+.plot-status.paused {
+  background: #f3efe4;
+  color: #826227;
+}
+
+.plot-status.ready {
+  background: #f7e1b2;
+  color: #7c4c08;
+}
+
+.plot-progress {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.plot-progress-labels {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.plot-card .btn {
+  width: 100%;
+}
+
+/* Lists & Grids */
+.item-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(185px, 1fr));
+  gap: 10px;
+}
+
+.compact-grid {
+  grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
+}
+
+.item-card {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 12px;
+  background: #fafbf7;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 6px;
+}
+
+.item-emoji {
+  font-size: 1.8rem;
+  line-height: 1.1;
+}
+
+.item-name {
+  font-weight: 600;
+  font-size: 1.06rem;
+}
+
+.item-qty {
+  font-size: 0.96rem;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.summary-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.summary-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 10px 12px;
+  background: #fafbf7;
+}
+
+.summary-row-info {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.summary-row-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 1.02rem;
+  font-weight: 600;
+}
+
+.empty-state {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 28px 16px;
+  color: var(--text-muted);
+  border: 1px dashed var(--border);
+  border-radius: 8px;
+  background: #fafbf7;
+  font-size: 1.04rem;
+}
+
+/* Kitchen */
+.recipe-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 12px;
+}
+
+.recipe-card {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px;
+  background: #fafbf7;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.recipe-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.recipe-emoji {
+  font-size: 2rem;
+  line-height: 1;
+}
+
+.recipe-title {
+  font-weight: 700;
+  font-size: 1.15rem;
+}
+
+.recipe-details {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.98rem;
+}
+
+.recipe-list-label {
+  font-weight: 600;
+  color: var(--text-muted);
+  font-size: 0.88rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.ingredient-req {
+  display: flex;
+  justify-content: space-between;
+  padding: 2px 0;
+}
+
+.ingredient-req.has-enough {
+  color: var(--primary);
+}
+
+.ingredient-req.missing {
+  color: var(--danger);
+}
+
+.reward-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.reward-chip {
+  font-size: 0.88rem;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--primary-soft);
+  color: var(--primary);
+  font-weight: 600;
+}
+
+.recipe-card .btn {
+  margin-top: auto;
+  width: 100%;
+}
+
+.kitchen-subgrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+/* Footer */
+.app-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+  font-size: 0.94rem;
+  color: var(--text-muted);
+}
+
+/* Toasts */
+.toast-container {
+  position: fixed;
+  right: 16px;
+  bottom: 52px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  z-index: 1000;
+  pointer-events: none;
+}
+
+.toast {
+  background: var(--text);
+  color: #fff;
+  padding: 10px 14px;
+  border-radius: 8px;
+  font-size: 1rem;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.16);
+  max-width: 300px;
+}
+
+.toast.success {
+  background: var(--primary);
+}
+
+.toast.error {
+  background: var(--danger);
+}
+
+/* Responsive */
+@media (max-width: 720px) {
+  .seed-picker {
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  }
+
+  .garden-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .kitchen-subgrid {
+    grid-template-columns: 1fr;
+  }
+
+  .timer-duration-control {
+    margin-left: 0;
+  }
+}
+
+@media (max-width: 480px) {
+  .garden-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .timer-display {
+    font-size: 2.1rem;
+  }
+
+  .nav-tab {
+    padding: 6px 10px;
+    font-size: 0.85rem;
+  }
+}
